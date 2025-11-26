@@ -35,14 +35,13 @@ export class RegisterComponent {
       this.errorMessage = 'Veuillez remplir tous les champs correctement.';
       return;
     }
-
     const request = new CreateUserRequest(
-      this.registerForm.value.email,
-      this.registerForm.value.password,
-      this.registerForm.value.rePassword,
-      this.registerForm.value.fullName
+      this.registerForm.value.email,          // email
+      this.registerForm.value.fullName,       // nom
+      this.registerForm.value.password,       // motDePasse
+      this.registerForm.value.rePassword,     // reMotDePasse
+      [1]                                     // rolesIds par défaut, à adapter selon ton app
     );
-
     this.loading = true;
 
     this.authService.register(request).subscribe({

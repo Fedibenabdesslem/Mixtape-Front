@@ -1,40 +1,44 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+
 import { ArtistsService } from '../../services/artists.service';
 import { Artist } from '../../models/artist.model';
 
 @Component({
   selector: 'app-artists',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './artists.component.html',
-  styleUrl: './artists.component.css'
+  styleUrls: ['./artists.component.css']
 })
 export class ArtistsComponent implements OnInit {
-  artists: Artist[] = [];
 
-  constructor(
-    private artistsService: ArtistsService,
-    private router: Router
-  ) { }
+  artists: Artist[] = [];
+  loading = true;
+  query: string = '';
+
+  constructor(private artistsService: ArtistsService) {}
 
   ngOnInit(): void {
-    this.loadArtists();
+    this.searchArtists();
   }
 
-  private loadArtists(): void {
-    this.artistsService.getArtists().subscribe({
-      next: (artists: Artist[]) => {
-        this.artists = artists;
+  searchArtists(): void {
+    this.loading = true;
+    this.artistsService.getArtists(this.query || 'a').subscribe({
+      next: (res) => {
+        this.artists = res;
+        this.loading = false;
       },
-      error: (error: any) => {
-        console.error('Error loading artists:', error);
+      error: (err) => {
+        console.error(err);
+        this.loading = false;
       }
     });
   }
-
-  viewArtist(artistId: number): void {
-    this.router.navigate(['/artist', artistId]);
-  }
 }
+
+
+

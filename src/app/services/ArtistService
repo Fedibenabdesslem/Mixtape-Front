@@ -1,0 +1,23 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Artist } from '../models/artist.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ArtistsService {
+  private apiUrl = 'http://localhost:9230/api/artists';
+
+  constructor(private http: HttpClient) {}
+
+  // Recherche dynamique d'artistes
+  getArtists(query: string = 'Ed Sheeran'): Observable<Artist[]> {
+    return this.http.get<Artist[]>(`${this.apiUrl}/search?q=${encodeURIComponent(query)}`);
+  }
+  getArtistById(spotifyId: string): Observable<Artist> {
+    return this.http.get<Artist>(`${this.apiUrl}/spotify/${spotifyId}`);
+  }
+  
+}
+

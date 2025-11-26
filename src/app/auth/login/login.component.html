@@ -15,9 +15,9 @@
         </div>
   
         <div class="mb-3">
-          <label for="password" class="form-label text-light">Mot de passe</label>
-          <input id="password" type="password" formControlName="password" class="form-control register-input" placeholder="********">
-          <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="text-danger small">
+          <label for="motDePasse" class="form-label text-light">Mot de passe</label>
+          <input id="motDePasse" type="motDePasse" formControlName="motDePasse" class="form-control register-input" placeholder="********">
+          <div *ngIf="loginForm.get('motDePasse')?.touched && loginForm.get('password')?.invalid" class="text-danger small">
             Mot de passe obligatoire
           </div>
         </div>
