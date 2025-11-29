@@ -1,20 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
 import { ArtistsService } from '../../services/artists.service';
 import { Artist } from '../../models/artist.model';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-artists',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule,FormsModule,RouterModule],
   templateUrl: './artists.component.html',
   styleUrls: ['./artists.component.css']
 })
 export class ArtistsComponent implements OnInit {
-
   artists: Artist[] = [];
   loading = true;
   query: string = '';

@@ -1,0 +1,23 @@
+<div class="playlists-container">
+  <h2>Playlists</h2>
+
+  <div class="add-form">
+    <input type="text" placeholder="Titre" [(ngModel)]="newPlaylist.titre">
+    <input type="text" placeholder="Description" [(ngModel)]="newPlaylist.description">
+    <button (click)="creerPlaylist()">Créer</button>
+  </div>
+
+  <div class="playlist-list">
+    <div class="playlist-card" *ngFor="let p of playlists">
+      <h3>{{ p.titre }}</h3>
+      <p>{{ p.description }}</p>
+      <button (click)="supprimerPlaylist(p.id!)">Supprimer Playlist</button>
+
+      <div class="morceaux">
+        <div *ngFor="let m of p.morceaux">
+          {{ m.titre }} - {{ m.genre }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

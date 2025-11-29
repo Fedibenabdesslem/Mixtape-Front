@@ -1,5 +1,63 @@
-.artist-details img {
-    max-height: 300px;
-    object-fit: cover;
-  }
-  
+.artist-form-container {
+  margin-top: 100px; /* un peu plus d'espace pour le header */
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 25px;
+  background-color: #222; /* foncé pour ton fond noir */
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* léger relief */
+}
+
+.artist-form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  color: #1db954; /* couleur du header pour plus de contraste */
+}
+
+.artist-form-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+.artist-form-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background-color: #333;
+  color: #fff;
+  transition: border-color 0.2s;
+}
+
+.artist-form-container input:focus {
+  border-color: #1db954;
+  outline: none;
+}
+
+.artist-form-container button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #1db954;
+  color: white;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.artist-form-container button:hover:not(:disabled) {
+  background-color: #1ed760; /* légère variation au survol */
+}
+
+.artist-form-container button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}

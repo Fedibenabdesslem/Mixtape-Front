@@ -1,0 +1,59 @@
+/* Style général du lien dans la navbar */
+li a.router-link-active,
+li a {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 5px 0;
+  color: #1db954; /* vert Spotify */
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.3s, color 0.3s;
+}
+
+li a:hover {
+  background-color: #1db954; /* fond vert au hover */
+  color: #222; /* texte sombre sur fond vert */
+}
+
+li a.router-link-active {
+  background-color: #1db954;
+  color: #222;
+}
+
+li a.router-link-active,
+li a {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 8px 0;
+    color: #fff;
+    background-color: #1db954;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    font-size: 16px; /* taille du texte "Artist" */
+}
+
+li a:hover {
+    background-color: #1ed760;
+    color: #222;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Agrandir uniquement le + */
+.plus-sign {
+    font-size: 24px; /* taille plus grande pour le + */
+    margin-right: 6px; /* espace entre + et texte */
+    vertical-align: middle;
+}
+
+/* Optionnel : bouton flottant */
+.floating-artist-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}

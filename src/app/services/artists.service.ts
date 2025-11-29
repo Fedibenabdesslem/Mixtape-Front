@@ -20,5 +20,8 @@ export class ArtistsService {
   getArtistById(id: number): Observable<Artist> {
     return this.http.get<Artist>(`${this.apiUrl}/${id}`);
   }
+  createArtist(artist: Artist): Observable<Artist> {
+    return this.http.post<Artist>(`${this.apiUrl}`, artist);
+  }
 }
 

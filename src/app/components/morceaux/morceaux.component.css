@@ -1,0 +1,87 @@
+.morceaux-container {
+  max-width: 600px;
+  margin: 60px auto 0; /* 40px d'espace au-dessus */
+  padding: 20px;
+  background-color: #121212;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 12px;
+}
+
+
+h2, h3 {
+  color: #1db954;
+  text-align: center;
+}
+
+.morceau-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #b3b3b3;
+}
+
+.form-group input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1e1e1e;
+  color: white;
+}
+
+.form-group input::placeholder {
+  color: #555;
+}
+
+.btn-add {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  background-color: #1db954;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-add:hover {
+  background-color: #1ed760;
+}
+
+.morceaux-list {
+  list-style: none;
+  padding: 0;
+}
+
+.morceaux-list li {
+  display: flex;
+  justify-content: space-between;
+  background-color: #1e1e1e;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-delete {
+  background-color: #b91c1c;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #e63946;
+}

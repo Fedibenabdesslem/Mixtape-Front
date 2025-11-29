@@ -6,6 +6,8 @@ import { ArtistComponent } from './components/artist/artist.component';
 import { ArtistsComponent } from './components/artists/artists.component';
 import { RegisterComponent } from './auth/register/register.component';
 import { LoginComponent } from './auth/login/login.component';
+import { MorceauxComponent } from './components/morceaux/morceaux.component';
+import { PlaylistsComponent } from './components/playlists/playlists.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' }, 
@@ -15,6 +17,9 @@ export const routes: Routes = [
     { path: 'categories', component: CategoriesComponent },
     { path: 'artist/:id', component: ArtistComponent },
     { path: 'artists', component: ArtistsComponent },
+    { path: 'artist/create', component: ArtistComponent },
+    { path: 'morceaux', component: MorceauxComponent},
+    { path: 'playlists', component: PlaylistsComponent },
     { path: 'bootstrap-test', component: BootstrapTestComponent },
     { path: '**', redirectTo: 'home' }
 ];

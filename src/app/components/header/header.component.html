@@ -1,63 +1,79 @@
-
 <div class="super_container">
-	
-	<!-- Header -->
-	<header class="header">
-		<div class="header_content d-flex flex-row align-items-center justify-content-center">
-			<div class="logo"><a href="/home">Mixtape</a></div>
-			<div class="log_reg">
-				<ul class="d-flex flex-row align-items-start justify-content-start">
-					<li><a routerLink="/login" routerLinkActive="active">Login</a></li>
-					<li><a routerLink="/register" routerLinkActive="active">Register</a></li>
-				  </ul>
-				  
-			</div>
-			<nav class="main_nav">
-				<ul class="d-flex flex-row align-items-start justify-content-start">
-					<li><a routerLink="/home">Home</a></li>
-					<li><a routerLink="/categories">Categories</a></li>
-					<li><a routerLink="/artists">Artists</a></li>					
-					<li><a href="about.html">About us</a></li>
-					<li><a href="music.html">Music</a></li>
-					<li><a href="blog.html">News</a></li>
-					<li><a href="contact.html">Contact</a></li>
-				</ul>
-			</nav>
-			<div class="hamburger ml-auto">
-				<div class="d-flex flex-column align-items-end justify-content-between">
-					<div></div>
-					<div></div>
-					<div></div>
-				</div>
-			</div>
-		</div>
-	</header>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header_content d-flex flex-row align-items-center justify-content-center">
+            <div class="logo"><a routerLink="/home">Mixtape</a></div>
 
-	<!-- Menu -->
+            <!-- Login/Register -->
+            <div class="log_reg">
+                <ul class="d-flex flex-row align-items-start justify-content-start">
+                    <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+                    <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
+                </ul>
+            </div>
 
-	<div class="menu">
-		<div>
-			<div class="menu_overlay"></div>
-			<div class="menu_container d-flex flex-column align-items-start justify-content-center">
-				<div class="menu_log_reg">
-					<ul class="d-flex flex-row align-items-start justify-content-start">
-						<li><a href="#">Login</a></li>
-						<li><a href="#">Register</a></li>
-					</ul>
-				</div>
-				<nav class="menu_nav">
-					<ul class="d-flex flex-column align-items-start justify-content-start">
-						<li><a routerLink="/">Home</a></li>
-						<li><a routerLink="/categories">Categories</a></li>
-						<li><a routerLink="/artists">Artists</a></li>
-						<li><a routerLink="/artist">Artist</a></li>
-						<li><a routerLink="/bootstrap-test">Bootstrap Test</a></li>
-						<li><a href="about.html">About us</a></li>
-						<li><a href="music.html">Music</a></li>
-						<li><a href="blog.html">News</a></li>
-						<li><a href="contact.html">Contact</a></li>
-					</ul>
-				</nav>
-			</div>
-		</div>
-	</div>
+            <!-- Desktop Navigation -->
+            <nav class="main_nav">
+                <ul class="d-flex flex-row align-items-start justify-content-start">
+                    <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+                    <li><a routerLink="/categories" routerLinkActive="active">Categories</a></li>
+                    <li><a routerLink="/artists" routerLinkActive="active">Artists</a></li>
+                    <li><a routerLink="/morceaux" routerLinkActive="active">Morceaux 🎵</a></li>
+                    <li><a routerLink="/playlists" routerLinkActive="active">Playlists 📀</a></li>
+                    <li class="floating-artist-btn">
+                        <a routerLink="/artist/create">
+                            <span class="plus-sign">+</span> Artist
+                        </a>
+                    </li>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="music.html">Music</a></li>
+                    <li><a href="blog.html">News</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Menu -->
+            <div class="hamburger ml-auto">
+                <div class="d-flex flex-column align-items-end justify-content-between">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="menu">
+        <div>
+            <div class="menu_overlay"></div>
+            <div class="menu_container d-flex flex-column align-items-start justify-content-center">
+
+                <!-- Login/Register -->
+                <div class="menu_log_reg">
+                    <ul class="d-flex flex-row align-items-start justify-content-start">
+                        <li><a routerLink="/login">Login</a></li>
+                        <li><a routerLink="/register">Register</a></li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Navigation -->
+                <nav class="menu_nav">
+                    <ul class="d-flex flex-column align-items-start justify-content-start">
+                        <li><a routerLink="/home">Home</a></li>
+                        <li><a routerLink="/categories">Categories</a></li>
+                        <li><a routerLink="/artists">Artists</a></li>
+                        <li><a routerLink="/morceaux">Morceaux 🎵</a></li>
+                        <li><a routerLink="/playlists">Playlists 📀</a></li>
+                        <li><a routerLink="/artist/create">+ Artist</a></li>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="music.html">Music</a></li>
+                        <li><a href="blog.html">News</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

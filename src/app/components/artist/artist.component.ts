@@ -1,63 +1,43 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { ArtistsService } from '../../services/artists.service';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ArtistsService } from '../../services/ArtistService';
 import { Artist } from '../../models/artist.model';
+import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-artist',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './artist.component.html',
-  styleUrls: ['./artist.component.css']
+  styleUrls: ['./artist.component.css'],
+  imports : [ReactiveFormsModule,CommonModule]
 })
-export class ArtistComponent implements OnInit {
+export class ArtistComponent {
 
-  artist?: Artist;
-  loading = true;
-  errorMessage = '';
+  artistForm: FormGroup;
+  message: string = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private artistsService: ArtistsService
-  ) {}
-
-  ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-
-    if (!id) {
-      this.errorMessage = "ID artiste invalide.";
-      this.loading = false;
-      return;
-    }
-
-    this.artistsService.getArtistById(id).subscribe({
-      next: (res) => {
-        this.artist = res;
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error("🔥 ERREUR API Artist :", err);
-        this.errorMessage = "Impossible de charger l'artiste.";
-        this.loading = false;
-      }
+  constructor(private fb: FormBuilder, private artistService: ArtistsService) {
+    this.artistForm = this.fb.group({
+      spotifyId: ['', Validators.required],
+      name: ['', Validators.required],
+      imageUrl: [''],
+      popularity: [0, [Validators.required, Validators.min(0), Validators.max(100)]]
     });
   }
 
-  // 🔥 Getter sécurisé pour afficher les genres correctement
-  get genres(): string {
-    if (!this.artist || !this.artist.genres) return '';
-
-    // Si c'est un tableau → join
-    if (Array.isArray(this.artist.genres)) {
-      return this.artist.genres.join(', ');
+  onSubmit() {
+    if (this.artistForm.valid) {
+      const newArtist: Artist = this.artistForm.value;
+      this.artistService.createArtist(newArtist).subscribe({
+        next: (artist) => {
+          this.message = `Artiste "${artist.name}" ajouté avec succès !`;
+          this.artistForm.reset({ popularity: 0 }); // reset formulaire
+        },
+        error: (err) => {
+          console.error(err);
+          this.message = 'Erreur lors de l’ajout de l’artiste.';
+        }
+      });
     }
-
-    // Si c'est une string → retour direct
-    return this.artist.genres;
   }
 }
-
-
-
-

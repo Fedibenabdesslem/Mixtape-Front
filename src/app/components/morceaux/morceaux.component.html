@@ -1,0 +1,35 @@
+<div class="morceaux-container">
+  <h2>Ajouter un Morceau</h2>
+
+  <form class="morceau-form" (ngSubmit)="ajouterMorceau()">
+    <div class="form-group">
+      <label for="titre">Titre</label>
+      <input id="titre" type="text" placeholder="Titre" [(ngModel)]="newMorceau.titre" name="titre" required>
+    </div>
+
+    <div class="form-group">
+      <label for="genre">Genre</label>
+      <input id="genre" type="text" placeholder="Genre" [(ngModel)]="newMorceau.genre" name="genre" required>
+    </div>
+
+    <div class="form-group">
+      <label for="duree">Durée (sec)</label>
+      <input id="duree" type="number" placeholder="Durée" [(ngModel)]="newMorceau.duree" name="duree" required>
+    </div>
+
+    <div class="form-group">
+      <label for="urlFichier">URL Fichier</label>
+      <input id="urlFichier" type="text" placeholder="URL fichier" [(ngModel)]="newMorceau.urlFichier" name="urlFichier" required>
+    </div>
+
+    <button type="submit" class="btn-add">Ajouter Morceau</button>
+  </form>
+
+  <h3>Liste des Morceaux</h3>
+  <ul class="morceaux-list">
+    <li *ngFor="let m of morceaux">
+      <span>{{ m.titre }} - {{ m.genre }} ({{ m.duree }} sec)</span>
+      <button type="button" class="btn-delete" (click)="supprimerMorceau(m.id!)">Supprimer</button>
+    </li>
+  </ul>
+</div>
